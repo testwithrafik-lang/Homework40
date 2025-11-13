@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes Home</title>
+</head>
+<body>
+    <h1>All Notes</h1>
+    <ul>
+        {% for note in notes %}
+            <li>
+                <strong>{{ note.title }}</strong> - {{ note.text }}
+                {% if note.reminder %}
+                    <em>(Reminder: {{ note.reminder }})</em>
+                {% endif %}
+                <br>
+                Category: {{ note.category.title }}
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
